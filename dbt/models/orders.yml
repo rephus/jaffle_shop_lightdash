@@ -7,7 +7,7 @@ models:
 
       {{ doc("orders_status") }}
     config:
-      tags: ["core", "ai"]
+      tags: [ "core", "ai" ]
       meta:
         primary_key: order_id
         spotlight:
@@ -18,7 +18,8 @@ models:
             sql_on: ${customers.customer_id} = ${orders.customer_id}
             relationship: many-to-one
             label: Order Customer
-            description: The customer who placed this order (many orders can belong to one customer)
+            description: The customer who placed this order (many orders can belong to one
+              customer)
         metrics:
           completion_percentage:
             type: number
@@ -46,7 +47,7 @@ models:
               order_month:
                 type: date
                 sql: DATE(${orders.order_date})
-                time_intervals: [MONTH]
+                time_intervals: [ MONTH ]
     columns:
       - name: order_id
         tests:
@@ -138,7 +139,16 @@ models:
           meta:
             dimension:
               type: date
-              time_intervals: ["DAY", "WEEK", "MONTH", "YEAR", "MONTH_NAME", "DAY_OF_WEEK_NAME", "QUARTER_NAME"]
+              time_intervals:
+                [
+                  "DAY",
+                  "WEEK",
+                  "MONTH",
+                  "YEAR",
+                  "MONTH_NAME",
+                  "DAY_OF_WEEK_NAME",
+                  "QUARTER_NAME"
+                ]
             metrics:
               date_of_first_order:
                 type: min
@@ -303,7 +313,8 @@ models:
             metrics:
               promo_usage_rate:
                 type: number
-                sql: COUNT(CASE WHEN promo_code IS NOT NULL AND promo_code != '' THEN 1 END)::NUMERIC / COUNT(*)
+                sql: COUNT(CASE WHEN promo_code IS NOT NULL AND promo_code != '' THEN 1
+                  END)::NUMERIC / COUNT(*)
                 format: percent
                 round: 1
                 label: Promo Code Usage Rate
@@ -435,6 +446,14 @@ models:
         meta:
           dimension:
             type: string
+        config:
+          meta:
+            metrics:
+              currency_count_distinct_of_currency:
+                label: Count distinct of Currency
+                description: "Count distinct of Currency on the table Orders "
+                type: count_distinct
+                filters: []
 
       - name: fulfillment_center
         description: Fulfillment center handling the order
