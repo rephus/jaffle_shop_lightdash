@@ -1,0 +1,14 @@
+# dbt
+/target
+packages/backend/target/
+venv/
+.venv/
+.venvs/
+dbt_modules/
+logs/
+/dbt/target
+/dbt/dbt_packages
+/dbt/dbt_internal_packages/
+
+# credentials
+credentials.json
